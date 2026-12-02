@@ -224,3 +224,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+.popup-icon.warn {
+  background: var(--terracotta);
+}
+
+.order-empty,
+.order-ok {
+  display: none;
+  text-align: center;
+}
+
+#order-form:valid .order-ok {
+  display: block;
+}
+
+#order-form:valid .order-submit {
+  display: none;
+}
+
+#order:not(:has(.qty-field input:not(:placeholder-shown):valid)) .order-submit,
+#order:not(:has(.qty-field input:not(:placeholder-shown):valid)) .order-ok {
+  display: none;
+}
+
+#order:not(:has(.qty-field input:not(:placeholder-shown):valid)) .order-empty {
+  display: block;
+}

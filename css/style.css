@@ -288,3 +288,107 @@ legend {
   font-weight: 400;
   color: var(--text);
 }
+
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  place-items: center;
+  padding: 20px;
+}
+
+.popup-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.popup-toggle:checked + .popup,
+.popup:target {
+  display: grid;
+  animation: popup-fade 0.2s ease-out;
+}
+
+.close-link {
+  display: none;
+}
+
+.popup:target .popup-backdrop.close-link {
+  display: block;
+}
+
+.popup:target .btn.close-link {
+  display: inline-block;
+}
+
+.popup:target .close-label {
+  display: none;
+}
+
+.popup-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 43, 43, 0.6);
+  cursor: pointer;
+}
+
+.popup-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  background: #fff;
+  border: 1px solid #ead9c3;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.popup-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.popup-box h2 {
+  margin-bottom: 8px;
+}
+
+.popup-box p {
+  margin-bottom: 20px;
+}
+
+@keyframes popup-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-toggle:checked + .popup,
+  .popup:target {
+    animation: none;
+  }
+}
+
+.send-ok {
+  display: none;
+  text-align: center;
+}
+
+#contact-form:valid .send-ok {
+  display: block;
+}
+
+#contact-form:valid .send-submit {
+  display: none;
+}

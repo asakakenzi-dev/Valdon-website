@@ -9,26 +9,30 @@
         <link rel="stylesheet" href="css/contact.css">
     </head>
     <body>
+        <!--HEADER AND NAVIGATION-->
         <header>
             <nav aria-label="Main">
                 <a class="logo" href="index.html"><img src="images/logo.avif" alt="Sugar N' Spice Home Café">Sugar N' Spice Home Café</a>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="menu.html">Menu</a></li>
-                    <li><a href="delivery.html">Delivery</a></li>
+                    <li><a target="_blank" href="index.html">Home</a></li>
+                    <li><a target="_blank" href="menu.html">Menu</a></li>
+                    <li><a target="_blank" href="delivery.html">Delivery</a></li>
                     <li><a href="contact.html" aria-current="page">Contact</a></li>
-                    <li><a href="menu.html#order-details">Order</a></li>
+                    <li><a target="_blank" href="menu.html#order-details">Order</a></li>
                 </ul>
             </nav>
         </header>
 
+        <!--PAGE TITLE-->
         <section class="page-head">
             <h1>Contact</h1>
             <p>Questions, Catering, Or Bulk Orders? Send Us A Message And Let Us Know! </p>
         </section>
 
+        <!--CONTACT DETAILS-->
         <section id="contact">
             <div class="contact-layout">
+                <!-- Contact details -->
                 <div>
                     <h2>Visit or Call Us</h2>
                     <ul class="details">
@@ -40,10 +44,11 @@
                     </ul>
                 </div>
 
+                <!--FEEDBACK / MESSAGE FORMS-->
                 <div>
                     <h2>Send a Message</h2>
                     <p style="margin-bottom: 20px;">Catering or bulk order? Send us a message.</p>
-                    <form id="contact-form">
+                    <form id="contact-form" action="#thanks">
                         <label class="field">Name
                             <input type="text" name="name" autocomplete="name" required>
                         </label>
@@ -59,24 +64,44 @@
                         <label class="field">Message
                             <textarea name="message" rows="4" required></textarea>
                         </label>
-                        <button class="btn" type="submit">Send Message</button>
+                        <!-- SEND BUTTON: the submit button shows what is missing; once every required field is filled in, CSS swaps it for the label that opens the pop-up -->
+                        <button class="btn send-submit" type="submit">Send Message</button>
+                        <label class="btn send-ok" for="sent-toggle">Send Message</label>
                     </form>
                 </div>
             </div>
 
+            <!--MAP-->
             <div class="map">
                 <iframe title="Sugar N' Spice Home Café location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dologon+Crossing,+Maramag,+Bukidnon&amp;output=embed"></iframe>
             </div>
         </section>
 
+        <!--POP-UP MESSAGE-->
+        <input class="popup-toggle" type="checkbox" id="sent-toggle" tabindex="-1" aria-hidden="true">
+        <div class="popup" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanks-title">
+            
+            <label class="popup-backdrop close-label" for="sent-toggle" aria-label="Close message"></label>
+            <a class="popup-backdrop close-link" href="contact.html" aria-label="Close message"></a>
+            <div class="popup-box">
+                <div class="popup-icon" aria-hidden="true">&#10003;</div>
+                <h2 id="thanks-title">Message Sent!</h2>
+                <p>Thank you for reaching out. We will reply to your email soon.</p>
+    
+                <label class="btn close-label" for="sent-toggle">Close</label>
+                <a class="btn close-link" href="contact.html">Close</a>
+            </div>
+        </div>
+
+        <!--FOOTER-->
         <footer>
             <ul>
                 <li><a href="#">FAQ</a></li>
                 <li><a href="#">Terms Of Use</a></li>
                 <li><a href="#">Privacy Statements</a></li>
                 <li><a href="#">Refund &amp; Cancellation</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Instagram</a></li>
+                <li><a href="https://www.facebook.com/profile.php?id=100082095634145">Facebook</a></li>
+                <li><a href="https://www.instagram.com/explore/locations/100278715547368/sugar-n-spice-home-cafe/">Instagram</a></li>
             </ul>
             <p>© 2026 Sugar N' Spice Home Café</p>
         </footer>
